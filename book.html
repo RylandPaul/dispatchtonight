@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book a 15-Minute Call | Dispatch Tonight</title>
+  <meta name="description" content="Request a 15-minute call about Dispatch Tonight after-hours answering and dispatch for your HVAC or plumbing company." />
+  <link rel="canonical" href="https://dispatchtonight.com/book.html" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #1B2A4A;
+      --gold: #F4A61F;
+      --gold-dark: #d4901a;
+      --light: #F8F9FA;
+      --text: #2c2c2c;
+      --muted: #6b7280;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: var(--light);
+      line-height: 1.6;
+    }
+    nav {
+      background: var(--navy);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+    .nav-logo span { color: #fff; font-size: 1rem; font-weight: 700; letter-spacing: 0.02em; }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--gold); }
+    .wrap { max-width: 640px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+    h1 { color: var(--navy); font-size: 2rem; line-height: 1.2; margin-bottom: 0.75rem; }
+    .sub { color: var(--muted); margin-bottom: 2rem; }
+    form { background: #fff; border-radius: 12px; padding: 2rem; box-shadow: 0 2px 12px rgba(27,42,74,0.08); }
+    label { display: block; font-weight: 600; color: var(--navy); font-size: 0.95rem; margin: 1.1rem 0 0.35rem; }
+    label:first-of-type { margin-top: 0; }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold); border-color: var(--gold); }
+    textarea { min-height: 90px; resize: vertical; }
+    .req { color: #b91c1c; }
+    .submit {
+      display: block;
+      width: 100%;
+      margin-top: 1.6rem;
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 0.9rem 2rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .submit:hover { background: var(--gold-dark); }
+    .fineprint { font-size: 0.85rem; color: var(--muted); margin-top: 1.1rem; }
+    .alt { text-align: center; margin-top: 1.5rem; color: var(--muted); font-size: 0.95rem; }
+    .alt a { color: var(--navy); font-weight: 600; }
+    footer { text-align: center; padding: 2rem 1.5rem; color: var(--muted); font-size: 0.85rem; }
+    footer a { color: var(--navy); }
+  </style>
+</head>
+<body>
+<nav>
+  <a href="/" class="nav-logo"><span>Dispatch Tonight</span></a>
+  <ul class="nav-links">
+    <li><a href="/#how-it-works">How It Works</a></li>
+    <li><a href="/#pricing">Pricing</a></li>
+    <li><a href="/">Back to Site</a></li>
+  </ul>
+</nav>
+
+<div class="wrap">
+  <h1>Book a 15-minute call</h1>
+  <p class="sub">Tell us where to call and when. We will look at how your after-hours calls are handled today and tell you plainly whether Dispatch Tonight would pay for itself at your shop.</p>
+
+  <form action="https://formsubmit.co/john@dispatchtonight.com" method="POST">
+    <input type="hidden" name="_subject" value="Book a 15-minute call request (website)" />
+    <input type="hidden" name="_template" value="table" />
+    <input type="hidden" name="_next" value="https://dispatchtonight.com/thanks.html" />
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+
+    <label for="name">Your name <span class="req">*</span></label>
+    <input id="name" name="Name" type="text" required autocomplete="name" />
+
+    <label for="company">Company <span class="req">*</span></label>
+    <input id="company" name="Company" type="text" required autocomplete="organization" />
+
+    <label for="phone">Phone number to call <span class="req">*</span></label>
+    <input id="phone" name="Phone" type="tel" required autocomplete="tel" />
+
+    <label for="email">Email <span class="req">*</span></label>
+    <input id="email" name="Email" type="email" required autocomplete="email" />
+
+    <label for="trade">Trade</label>
+    <select id="trade" name="Trade">
+      <option value="HVAC">HVAC</option>
+      <option value="Plumbing">Plumbing</option>
+      <option value="HVAC and Plumbing">HVAC and Plumbing</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <label for="techs">How many technicians do you run?</label>
+    <select id="techs" name="Technicians">
+      <option value="1-5">1 to 5</option>
+      <option value="6-10" selected>6 to 10</option>
+      <option value="11-20">11 to 20</option>
+      <option value="21+">21 or more</option>
+    </select>
+
+    <label for="besttime">Best time to call</label>
+    <select id="besttime" name="Best time to call">
+      <option value="Weekday morning">Weekday morning</option>
+      <option value="Weekday midday">Weekday midday</option>
+      <option value="Weekday afternoon">Weekday afternoon</option>
+      <option value="Weekday evening">Weekday evening</option>
+      <option value="Saturday">Saturday</option>
+    </select>
+
+    <label for="notes">Anything we should know before we call? (optional)</label>
+    <textarea id="notes" name="Notes" placeholder="For example: calls go to voicemail after 6 PM, or our answering service contract ends next month."></textarea>
+
+    <button type="submit" class="submit">Request My Call</button>
+    <p class="fineprint">By submitting, you agree we may call the number you give us about Dispatch Tonight. The call is placed by John's AI assistant and is recorded so John can review it. We do not sell or share your information.</p>
+  </form>
+
+  <p class="alt">Prefer email? Write us at <a href="mailto:john@dispatchtonight.com">john@dispatchtonight.com</a>.</p>
+</div>
+
+<footer>
+  <span>© 2026 Trailhead Standard LLC. All rights reserved.</span><br />
+  <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a>
+</footer>
+</body>
+</html>
