@@ -112,7 +112,7 @@
   <h1>Book a 15-minute call</h1>
   <p class="sub">Tell us where to call and when. We will look at how your after-hours calls are handled today and tell you plainly whether Dispatch Tonight would pay for itself at your shop.</p>
 
-  <form id="bookform" action="https://formsubmit.co/john@dispatchtonight.com" method="POST">
+  <form id="bookform" action="https://formsubmit.co/john@dispatchtonight.com" method="POST" target="dt_sink">
     <input type="hidden" name="_subject" value="Book a 15-minute call request (website)" />
     <input type="hidden" name="_template" value="table" />
     <input type="hidden" name="_captcha" value="false" />
@@ -160,7 +160,6 @@
     <textarea id="notes" name="Notes" placeholder="For example: calls go to voicemail after 6 PM, or our answering service contract ends next month."></textarea>
 
     <button type="submit" class="submit" id="submitbtn">Request My Call</button>
-    <p class="form-error" id="formerror">Something went wrong sending that. Please try again, or email us at john@dispatchtonight.com and we will call you.</p>
     <p class="fineprint">By submitting, you agree we may call the number you give us about Dispatch Tonight. The call is placed by John's AI assistant and is recorded so John can review it. We do not sell or share your information.</p>
   </form>
 
@@ -172,11 +171,13 @@
   <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a>
 </footer>
 
+<iframe name="dt_sink" id="dt-sink" style="display:none" title=""></iframe>
+
 <div class="overlay" id="thanks-overlay" role="dialog" aria-modal="true">
   <div class="overlay-card">
-    <h2>Thank you. Request received.</h2>
-    <p>We will call the number you gave us in the window you picked. If anything changes, just write us at john@dispatchtonight.com.</p>
-    <button id="overlay-close" type="button">Done</button>
+    <h2 id="thanks-title">Sending your request...</h2>
+    <p id="thanks-text">One moment while we deliver it.</p>
+    <button id="overlay-close" type="button" style="display:none">Done</button>
   </div>
 </div>
 
@@ -184,34 +185,42 @@
 (function () {
   var form = document.getElementById('bookform');
   var btn = document.getElementById('submitbtn');
-  var err = document.getElementById('formerror');
+  var sink = document.getElementById('dt-sink');
   var overlay = document.getElementById('thanks-overlay');
-  document.getElementById('overlay-close').addEventListener('click', function () {
-    overlay.classList.remove('show');
-    window.location.href = '/';
+  var title = document.getElementById('thanks-title');
+  var text = document.getElementById('thanks-text');
+  var closeBtn = document.getElementById('overlay-close');
+  var timer = null;
+  var sinkLoaded = false;
+  sink.addEventListener('load', function () {
+    if (!sinkLoaded) { sinkLoaded = true; return; } // initial blank load
+    if (timer) { clearTimeout(timer); timer = null; }
+    title.textContent = 'Thank you. Request received.';
+    text.textContent = 'We will call the number you gave us in the window you picked. The call comes from (346) 279-1471. If anything changes, just write us at john@dispatchtonight.com.';
+    closeBtn.style.display = '';
+    btn.disabled = false;
+    btn.textContent = 'Request My Call';
+    form.reset();
   });
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    err.style.display = 'none';
+  form.addEventListener('submit', function () {
     btn.disabled = true;
     btn.textContent = 'Sending...';
-    var data = {};
-    new FormData(form).forEach(function (value, key) { data[key] = value; });
-    fetch('https://formsubmit.co/ajax/john@dispatchtonight.com', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(data)
-    }).then(function (res) {
-      if (!res.ok) { throw new Error('send failed'); }
-      return res.json();
-    }).then(function () {
-      overlay.classList.add('show');
-      btn.textContent = 'Request Sent';
-    }).catch(function () {
+    title.textContent = 'Sending your request...';
+    text.textContent = 'One moment while we deliver it.';
+    closeBtn.style.display = 'none';
+    overlay.classList.add('show');
+    if (timer) { clearTimeout(timer); }
+    timer = setTimeout(function () {
+      title.textContent = 'That is taking longer than it should.';
+      text.textContent = 'Please email us at john@dispatchtonight.com and we will call you.';
+      closeBtn.style.display = '';
       btn.disabled = false;
       btn.textContent = 'Request My Call';
-      err.style.display = 'block';
-    });
+    }, 30000);
+  });
+  closeBtn.addEventListener('click', function () {
+    overlay.classList.remove('show');
+    window.location.href = '/';
   });
 })();
 </script>
