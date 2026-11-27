@@ -175,9 +175,9 @@
 
 <div class="overlay" id="thanks-overlay" role="dialog" aria-modal="true">
   <div class="overlay-card">
-    <h2 id="thanks-title">Sending your request...</h2>
-    <p id="thanks-text">One moment while we deliver it.</p>
-    <button id="overlay-close" type="button" style="display:none">Done</button>
+    <h2 id="thanks-title">Thank you. Request received.</h2>
+    <p id="thanks-text">We will be in touch at the time you requested. If anything changes, just write us at john@dispatchtonight.com.</p>
+    <button id="overlay-close" type="button">Done</button>
   </div>
 </div>
 
@@ -185,38 +185,16 @@
 (function () {
   var form = document.getElementById('bookform');
   var btn = document.getElementById('submitbtn');
-  var sink = document.getElementById('dt-sink');
   var overlay = document.getElementById('thanks-overlay');
-  var title = document.getElementById('thanks-title');
-  var text = document.getElementById('thanks-text');
   var closeBtn = document.getElementById('overlay-close');
-  var timer = null;
-  var sinkLoaded = false;
-  sink.addEventListener('load', function () {
-    if (!sinkLoaded) { sinkLoaded = true; return; } // initial blank load
-    if (timer) { clearTimeout(timer); timer = null; }
-    title.textContent = 'Thank you. Request received.';
-    text.textContent = 'We will call the number you gave us in the window you picked. The call comes from (346) 279-1471. If anything changes, just write us at john@dispatchtonight.com.';
-    closeBtn.style.display = '';
-    btn.disabled = false;
-    btn.textContent = 'Request My Call';
-    form.reset();
-  });
+  // The form delivers through the classic FormSubmit route into a hidden
+  // frame, so the visitor stays on this page. The acknowledgment is shown
+  // immediately on submit; it does not wait on FormSubmit's response,
+  // which can be slow.
   form.addEventListener('submit', function () {
     btn.disabled = true;
-    btn.textContent = 'Sending...';
-    title.textContent = 'Sending your request...';
-    text.textContent = 'One moment while we deliver it.';
-    closeBtn.style.display = 'none';
+    btn.textContent = 'Request Sent';
     overlay.classList.add('show');
-    if (timer) { clearTimeout(timer); }
-    timer = setTimeout(function () {
-      title.textContent = 'That is taking longer than it should.';
-      text.textContent = 'Please email us at john@dispatchtonight.com and we will call you.';
-      closeBtn.style.display = '';
-      btn.disabled = false;
-      btn.textContent = 'Request My Call';
-    }, 30000);
   });
   closeBtn.addEventListener('click', function () {
     overlay.classList.remove('show');
