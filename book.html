@@ -112,12 +112,12 @@
   <h1>Book a 15-minute call</h1>
   <p class="sub">Tell us where to call and when. We will look at how your after-hours calls are handled today and tell you plainly whether Dispatch Tonight would pay for itself at your shop.</p>
 
-  <form id="bookform" action="https://formsubmit.co/john@dispatchtonight.com" method="POST" target="dt_sink">
-    <input type="hidden" name="_subject" value="Book a 15-minute call request (website)" />
-    <input type="hidden" name="_template" value="table" />
-    <input type="hidden" name="_captcha" value="false" />
-    <input type="hidden" name="_next" value="http://dispatchtonight.com/thanks.html" />
-    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+  <form id="bookform" action="https://api.web3forms.com/submit" method="POST" target="dt_sink">
+    <input type="hidden" name="access_key" value="16a350f7-8f1a-4ad9-90a3-5d407808ffe4" />
+    <input type="hidden" name="subject" value="Book a 15-minute call request (website)" />
+    <input type="hidden" name="from_name" value="Dispatch Tonight Website" />
+    <input type="hidden" name="redirect" value="http://dispatchtonight.com/thanks.html" />
+    <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
 
     <label for="name">Your name <span class="req">*</span></label>
     <input id="name" name="Name" type="text" required autocomplete="name" />
@@ -187,9 +187,9 @@
   var btn = document.getElementById('submitbtn');
   var overlay = document.getElementById('thanks-overlay');
   var closeBtn = document.getElementById('overlay-close');
-  // The form delivers through the classic FormSubmit route into a hidden
+  // The form delivers through the Web3Forms endpoint into a hidden
   // frame, so the visitor stays on this page. The acknowledgment is shown
-  // immediately on submit; it does not wait on FormSubmit's response,
+  // immediately on submit; it does not wait on the service's response,
   // which can be slow.
   form.addEventListener('submit', function () {
     btn.disabled = true;
