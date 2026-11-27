@@ -74,6 +74,28 @@
     .alt a { color: var(--navy); font-weight: 600; }
     footer { text-align: center; padding: 2rem 1.5rem; color: var(--muted); font-size: 0.85rem; }
     footer a { color: var(--navy); }
+    .overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(27,42,74,0.72);
+      z-index: 200;
+      align-items: center; justify-content: center;
+      padding: 1.5rem;
+    }
+    .overlay.show { display: flex; }
+    .overlay-card {
+      background: #fff; border-radius: 12px; max-width: 460px; width: 100%;
+      padding: 2.2rem 2rem; text-align: center;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    }
+    .overlay-card h2 { color: var(--navy); font-size: 1.6rem; margin-bottom: 0.8rem; }
+    .overlay-card p { color: var(--muted); margin-bottom: 1.4rem; }
+    .overlay-card button {
+      background: var(--navy); color: #fff; font-weight: 600;
+      padding: 0.75rem 1.8rem; border: none; border-radius: 8px; cursor: pointer; font-size: 1rem;
+    }
+    .form-error { display: none; color: #b91c1c; font-size: 0.92rem; margin-top: 1rem; }
+    .submit[disabled] { opacity: 0.65; cursor: wait; }
   </style>
 </head>
 <body>
@@ -90,10 +112,11 @@
   <h1>Book a 15-minute call</h1>
   <p class="sub">Tell us where to call and when. We will look at how your after-hours calls are handled today and tell you plainly whether Dispatch Tonight would pay for itself at your shop.</p>
 
-  <form action="https://formsubmit.co/john@dispatchtonight.com" method="POST">
+  <form id="bookform" action="https://formsubmit.co/john@dispatchtonight.com" method="POST">
     <input type="hidden" name="_subject" value="Book a 15-minute call request (website)" />
     <input type="hidden" name="_template" value="table" />
-    <input type="hidden" name="_next" value="https://dispatchtonight.com/thanks.html" />
+    <input type="hidden" name="_captcha" value="false" />
+    <input type="hidden" name="_next" value="http://dispatchtonight.com/thanks.html" />
     <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
 
     <label for="name">Your name <span class="req">*</span></label>
@@ -136,7 +159,8 @@
     <label for="notes">Anything we should know before we call? (optional)</label>
     <textarea id="notes" name="Notes" placeholder="For example: calls go to voicemail after 6 PM, or our answering service contract ends next month."></textarea>
 
-    <button type="submit" class="submit">Request My Call</button>
+    <button type="submit" class="submit" id="submitbtn">Request My Call</button>
+    <p class="form-error" id="formerror">Something went wrong sending that. Please try again, or email us at john@dispatchtonight.com and we will call you.</p>
     <p class="fineprint">By submitting, you agree we may call the number you give us about Dispatch Tonight. The call is placed by John's AI assistant and is recorded so John can review it. We do not sell or share your information.</p>
   </form>
 
@@ -147,5 +171,49 @@
   <span>© 2026 Trailhead Standard LLC. All rights reserved.</span><br />
   <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a>
 </footer>
+
+<div class="overlay" id="thanks-overlay" role="dialog" aria-modal="true">
+  <div class="overlay-card">
+    <h2>Thank you. Request received.</h2>
+    <p>We will call the number you gave us in the window you picked. If anything changes, just write us at john@dispatchtonight.com.</p>
+    <button id="overlay-close" type="button">Done</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var form = document.getElementById('bookform');
+  var btn = document.getElementById('submitbtn');
+  var err = document.getElementById('formerror');
+  var overlay = document.getElementById('thanks-overlay');
+  document.getElementById('overlay-close').addEventListener('click', function () {
+    overlay.classList.remove('show');
+    window.location.href = '/';
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    err.style.display = 'none';
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+    var data = {};
+    new FormData(form).forEach(function (value, key) { data[key] = value; });
+    fetch('https://formsubmit.co/ajax/john@dispatchtonight.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    }).then(function (res) {
+      if (!res.ok) { throw new Error('send failed'); }
+      return res.json();
+    }).then(function () {
+      overlay.classList.add('show');
+      btn.textContent = 'Request Sent';
+    }).catch(function () {
+      btn.disabled = false;
+      btn.textContent = 'Request My Call';
+      err.style.display = 'block';
+    });
+  });
+})();
+</script>
 </body>
 </html>
